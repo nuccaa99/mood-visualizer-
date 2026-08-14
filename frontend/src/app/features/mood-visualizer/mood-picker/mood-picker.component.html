@@ -1,0 +1,15 @@
+<div class="mood-picker">
+  @for (mood of moods(); track mood.id) {
+    <button
+      type="button"
+      class="mood-chip"
+      [class.active]="mood.id === selectedId()"
+      [style.--chip-color-1]="mood.gradient[0]"
+      [style.--chip-color-2]="mood.gradient[1]"
+      (click)="select(mood)"
+    >
+      <span class="emoji">{{ mood.emoji }}</span>
+      <span class="label">{{ mood.label }}</span>
+    </button>
+  }
+</div>

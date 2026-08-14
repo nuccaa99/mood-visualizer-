@@ -1,0 +1,17 @@
+{
+  "name": "mood-visualizer-backend",
+  "version": "1.0.0",
+  "description": "Express API that proxies Spotify's Client Credentials flow and maps moods to playlists/tracks",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

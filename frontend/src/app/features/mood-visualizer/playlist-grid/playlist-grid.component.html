@@ -1,0 +1,32 @@
+@if (loading()) {
+  <div class="grid">
+    @for (i of [0, 1, 2, 3, 4, 5]; track i) {
+      <div class="card skeleton"></div>
+    }
+  </div>
+} @else if (playlists().length === 0) {
+  <p class="empty">No playlists found for this mood yet. Try another one.</p>
+} @else {
+  <div class="grid">
+    @for (playlist of playlists(); track playlist.id) {
+      <button
+        type="button"
+        class="card"
+        [class.active]="playlist.id === selectedId()"
+        (click)="select(playlist)"
+      >
+        <div class="cover">
+          @if (playlist.image) {
+            <img [src]="playlist.image" [alt]="playlist.name" loading="lazy" />
+          } @else {
+            <div class="cover-fallback">♪</div>
+          }
+        </div>
+        <div class="info">
+          <p class="name">{{ playlist.name }}</p>
+          <p class="meta">{{ playlist.owner }} · {{ playlist.tracksTotal }} tracks</p>
+        </div>
+      </button>
+    }
+  </div>
+}
