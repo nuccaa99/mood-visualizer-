@@ -17,7 +17,7 @@ export class MoodService {
     return this.http.get<{ mood: Mood; playlists: Playlist[] }>(`${this.baseUrl}/moods/${moodId}/playlists`);
   }
 
-  getTracks(playlistId: string): Observable<{ tracks: Track[] }> {
-    return this.http.get<{ tracks: Track[] }>(`${this.baseUrl}/playlists/${playlistId}/tracks`);
+  getTracks(moodId: string): Observable<{ tracks: Track[] }> {
+    return this.http.get<{ tracks: Track[] }>(`${this.baseUrl}/moods/${moodId}/tracks`);
   }
 }

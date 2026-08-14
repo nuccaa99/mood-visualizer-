@@ -1,0 +1,37 @@
+<audio #audioPlayer (ended)="onEnded()"></audio>
+
+@if (loading()) {
+  <div class="track-list">
+    @for (i of [0, 1, 2, 3, 4]; track i) {
+      <div class="track skeleton"></div>
+    }
+  </div>
+} @else if (tracks().length === 0) {
+  <p class="empty">No tracks found for this mood yet.</p>
+} @else {
+  <ul class="track-list">
+    @for (track of tracks(); track track.id) {
+      <li class="track" [class.playing]="playingId() === track.id">
+        <div class="cover">
+          @if (track.image) {
+            <img [src]="track.image" [alt]="track.album" loading="lazy" />
+          } @else {
+            <div class="cover-fallback">♪</div>
+          }
+        </div>
+        <div class="info">
+          <p class="name">{{ track.name }}</p>
+          <p class="meta">{{ track.artists }}</p>
+        </div>
+        <span class="duration">{{ formatDuration(track.durationMs) }}</span>
+        @if (track.previewUrl) {
+          <button type="button" class="action-btn" (click)="togglePlay(track)">
+            {{ playingId() === track.id ? '⏸' : '▶' }}
+          </button>
+        } @else if (track.url) {
+          <a class="action-btn link" [href]="track.url" target="_blank" rel="noopener" title="Open in Spotify">↗</a>
+        }
+      </li>
+    }
+  </ul>
+}

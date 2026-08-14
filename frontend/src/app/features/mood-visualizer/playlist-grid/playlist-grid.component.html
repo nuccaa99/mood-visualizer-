@@ -9,12 +9,7 @@
 } @else {
   <div class="grid">
     @for (playlist of playlists(); track playlist.id) {
-      <button
-        type="button"
-        class="card"
-        [class.active]="playlist.id === selectedId()"
-        (click)="select(playlist)"
-      >
+      <a class="card" [href]="playlist.url" target="_blank" rel="noopener" [title]="'Open ' + playlist.name + ' on Spotify'">
         <div class="cover">
           @if (playlist.image) {
             <img [src]="playlist.image" [alt]="playlist.name" loading="lazy" />
@@ -26,7 +21,7 @@
           <p class="name">{{ playlist.name }}</p>
           <p class="meta">{{ playlist.owner }} · {{ playlist.tracksTotal }} tracks</p>
         </div>
-      </button>
+      </a>
     }
   </div>
 }

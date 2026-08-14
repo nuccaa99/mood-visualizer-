@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Playlist } from '../../../core/models/mood.model';
 
 @Component({
@@ -10,11 +10,5 @@ import { Playlist } from '../../../core/models/mood.model';
 })
 export class PlaylistGridComponent {
   playlists = input.required<Playlist[]>();
-  selectedId = input<string | null>(null);
   loading = input(false);
-  playlistSelected = output<Playlist>();
-
-  select(playlist: Playlist): void {
-    this.playlistSelected.emit(playlist);
-  }
 }

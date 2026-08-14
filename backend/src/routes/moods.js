@@ -55,17 +55,24 @@ router.get('/moods/:id/playlists', async (req, res, next) => {
   }
 });
 
-router.get('/playlists/:id/tracks', async (req, res, next) => {
+// Note: Spotify's playlist-items endpoint now rejects Client Credentials tokens
+// for playlists it doesn't own (403), and preview_url has been removed from the
+// API entirely. So tracks are sourced via track search instead of playlist drill-down,
+// and the frontend falls back to an "open in Spotify" link when there's no preview.
+router.get('/moods/:id/tracks', async (req, res, next) => {
   try {
+    const mood = findMood(req.params.id);
+    if (!mood) {
+      return res.status(404).json({ error: `Unknown mood "${req.params.id}"` });
+    }
+
     const limit = Math.min(Number(req.query.limit) || 20, 50);
     const token = await getAccessToken();
 
-    const url = new URL(`https://api.spotify.com/v1/playlists/${req.params.id}/tracks`);
+    const url = new URL('https://api.spotify.com/v1/search');
+    url.searchParams.set('q', mood.query);
+    url.searchParams.set('type', 'track');
     url.searchParams.set('limit', String(limit));
-    url.searchParams.set(
-      'fields',
-      'items(track(id,name,duration_ms,preview_url,external_urls,artists(name),album(name,images)))'
-    );
 
     const response = await fetch(url, {
       headers: { Authorization: `Bearer ${token}` }
@@ -78,8 +85,7 @@ router.get('/playlists/:id/tracks', async (req, res, next) => {
     }
 
     const data = await response.json();
-    const tracks = (data.items ?? [])
-      .map((item) => item.track)
+    const tracks = (data.tracks?.items ?? [])
       .filter(Boolean)
       .map((track) => ({
         id: track.id,
@@ -88,7 +94,7 @@ router.get('/playlists/:id/tracks', async (req, res, next) => {
         album: track.album?.name ?? '',
         image: track.album?.images?.[0]?.url ?? null,
         durationMs: track.duration_ms ?? 0,
-        previewUrl: track.preview_url,
+        previewUrl: track.preview_url ?? null,
         url: track.external_urls?.spotify ?? null
       }));
 

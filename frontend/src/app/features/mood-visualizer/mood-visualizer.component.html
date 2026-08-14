@@ -1,0 +1,29 @@
+<div class="mood-visualizer" [style.--mood-color-1]="gradient()[0]" [style.--mood-color-2]="gradient()[1]">
+  <div class="mood-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <header class="header">
+    <h1>Mood Visualizer</h1>
+    <p class="tagline">Pick a mood, discover a soundtrack.</p>
+  </header>
+
+  <app-mood-picker [moods]="moods()" [selectedId]="selectedMood()?.id ?? null" (moodSelected)="selectMood($event)" />
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <section class="content">
+    <div class="tracks-panel">
+      <h2>Tracks</h2>
+      <app-track-list [tracks]="tracks()" [loading]="tracksLoading()" />
+    </div>
+
+    <div class="playlists-panel">
+      <h2>Playlists to explore</h2>
+      <app-playlist-grid [playlists]="playlists()" [loading]="playlistsLoading()" />
+    </div>
+  </section>
+</div>
